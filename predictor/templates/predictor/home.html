@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home - Movie Rating Predictor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-white">
+<nav class="navbar navbar-dark bg-warning">
+    <div class="container">
+        <span class="navbar-brand fw-bold text-dark">Movie Rating Predictor</span>
+        <a href="/logout/" class="btn btn-dark btn-sm">Logout</a>
+    </div>
+</nav>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card bg-secondary text-white p-4">
+                <h4 class="text-center mb-4">Enter Movie Details</h4>
+                <form method="POST" action="/predict/">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label>Runtime (minutes)</label>
+                        <input type="number" name="runtime" class="form-control" placeholder="e.g. 120" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Watches</label>
+                        <input type="number" name="watches" class="form-control" placeholder="e.g. 500000" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>List Appearances</label>
+                        <input type="number" name="list_appearances" class="form-control" placeholder="e.g. 10000" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Likes</label>
+                        <input type="number" name="likes" class="form-control" placeholder="e.g. 50000" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Fans</label>
+                        <input type="number" name="fans" class="form-control" placeholder="e.g. 1000" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Total Ratings</label>
+                        <input type="number" name="total_ratings" class="form-control" placeholder="e.g. 200000" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Lowest Ratings (1 star count)</label>
+                        <input type="number" name="lowest" class="form-control" placeholder="e.g. 500" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Medium Ratings (3 star count)</label>
+                        <input type="number" name="medium_ratings" class="form-control" placeholder="e.g. 5000" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Highest Ratings (5 star count)</label>
+                        <input type="number" name="highest" class="form-control" placeholder="e.g. 10000" required>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100 fw-bold">Predict Rating</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
